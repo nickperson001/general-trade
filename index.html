@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PTP General Trade — Perusahaan Multi Sektor Terpercaya</title>
+  <meta name="description" content="PTP General Trade adalah perusahaan multi sektor terpercaya bergerak di bidang industri, pertanian, peternakan, konstruksi, jasa, mesin, ekspor impor, dan real estate."/>
+  <meta name="keywords" content="PTP General Trade, perusahaan multi sektor, supplier industri, konstruksi, pertanian, peternakan, ekspor impor, real estate, mesin"/>
+  <meta property="og:title" content="PTP General Trade — Multi Sektor, Satu Kepercayaan"/>
+  <meta property="og:description" content="Perusahaan holding multi sektor dengan komitmen kualitas dan kepercayaan bisnis terbaik di Indonesia."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════
+       DESIGN TOKENS
+    ══════════════════════════════════════ */
+    :root {
+      --navy:        #07192e;
+      --navy-2:      #0e2645;
+      --navy-3:      #163560;
+      --gold:        #b8922a;
+      --gold-mid:    #d4a83a;
+      --gold-light:  #e8c96a;
+      --gold-pale:   #f7edcf;
+      --white:       #ffffff;
+      --off:         #f5f6f9;
+      --off-2:       #eef0f5;
+      --text:        #1a2840;
+      --muted:       #64748b;
+      --border:      rgba(7,25,46,.09);
+      --gold-border: rgba(184,146,42,.22);
+      --sh-sm:  0 2px 12px rgba(7,25,46,.08);
+      --sh:     0 8px 32px rgba(7,25,46,.10);
+      --sh-lg:  0 24px 64px rgba(7,25,46,.14);
+      --sh-xl:  0 40px 100px rgba(7,25,46,.18);
+      --r:      16px;
+      --r-sm:   10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; }
+
+    /* ══════════════════════════════════════
+       UTILITIES
+    ══════════════════════════════════════ */
+    .inner       { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .sec         { padding: 96px 0; }
+    .sec-sm      { padding: 72px 0; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: ''; display: block; width: 24px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.15;
+      color: var(--navy); letter-spacing: -.5px;
+    }
+    .display.white { color: #fff; }
+    .display em   { font-style: italic; color: var(--gold-mid); }
+
+    .lead { font-size: 17px; font-weight: 300; line-height: 1.8; color: var(--muted); }
+    .lead.white { color: rgba(255,255,255,.65); }
+
+    .gold-line {
+      display: block; width: 48px; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 18px 0 24px;
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: .08s; }
+    .reveal.d2 { transition-delay: .16s; }
+    .reveal.d3 { transition-delay: .24s; }
+    .reveal.d4 { transition-delay: .32s; }
+    .reveal.d5 { transition-delay: .40s; }
+    .reveal.d6 { transition-delay: .48s; }
+    .reveal.d7 { transition-delay: .56s; }
+    .reveal.d8 { transition-delay: .64s; }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 72px; display: flex; align-items: center;
+      transition: background .3s, box-shadow .3s;
+    }
+    #nav.scrolled {
+      background: rgba(7,25,46,.97);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 24px rgba(7,25,46,.3);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 11px; }
+    .nav-logo-emblem {
+      width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--navy);
+      box-shadow: 0 2px 12px rgba(184,146,42,.4);
+    }
+    .nav-logo-text { display: flex; flex-direction: column; gap: 1px; }
+    .nav-logo-text strong { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: .3px; line-height: 1; }
+    .nav-logo-text span   { font-size: 9.5px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; }
+
+    .nav-menu { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-menu a {
+      font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,.72);
+      padding: 8px 14px; border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+    .nav-menu a:hover { color: #fff; background: rgba(255,255,255,.07); }
+
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy) !important; font-weight: 700 !important;
+      padding: 9px 20px !important; border-radius: 8px !important;
+      box-shadow: 0 4px 16px rgba(184,146,42,.35);
+      transition: transform .2s, box-shadow .2s !important;
+      background-clip: unset !important;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(184,146,42,.45) !important; background: rgba(0,0,0,0) !important; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%) !important; color: var(--navy) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 72px; left: 0; right: 0; z-index: 899;
+      background: rgba(7,25,46,.98); backdrop-filter: blur(16px);
+      padding: 16px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu li   { list-style: none; }
+    .mobile-menu li a { display: block; padding: 12px 24px; font-size: 15px; font-weight: 500; color: rgba(255,255,255,.8); }
+    .mobile-menu li a:hover { color: var(--gold-light); }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh; padding: 130px 0 80px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      background: var(--navy);
+    }
+
+    /* Hero background layers */
+    .hero-bg-img {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=80&fit=crop') center/cover no-repeat;
+      opacity: .18;
+    }
+    .hero-bg-gradient {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(140deg, rgba(7,25,46,1) 0%, rgba(7,25,46,.92) 45%, rgba(14,38,69,.82) 100%);
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; z-index: 2;
+      background-image:
+        linear-gradient(rgba(184,146,42,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,146,42,.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    /* Decorative circle */
+    .hero-deco {
+      position: absolute; z-index: 2;
+      right: -120px; top: 50%; transform: translateY(-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      border: 1px solid rgba(184,146,42,.1);
+      pointer-events: none;
+    }
+    .hero-deco::before {
+      content: ''; position: absolute; inset: 60px; border-radius: 50%;
+      border: 1px solid rgba(184,146,42,.08);
+    }
+    .hero-deco::after {
+      content: ''; position: absolute; inset: 140px; border-radius: 50%;
+      border: 1px solid rgba(184,146,42,.06);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 3;
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(184,146,42,.14); border: 1px solid rgba(184,146,42,.35);
+      border-radius: 100px; padding: 7px 18px;
+      font-size: 11px; font-weight: 600; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold-mid); box-shadow: 0 0 10px var(--gold-mid);
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 66px); font-weight: 700; line-height: 1.1;
+      color: #fff; letter-spacing: -.5px; margin-bottom: 22px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-title span.block { display: block; }
+
+    .hero-sub {
+      font-size: 17px; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,.62); max-width: 520px; margin-bottom: 38px;
+    }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy); font-size: 15px; font-weight: 700;
+      padding: 15px 28px; border-radius: 9px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(184,146,42,.4);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184,146,42,.5); }
+    .btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; border: 1px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.82); font-size: 14px; font-weight: 500;
+      padding: 15px 24px; border-radius: 9px; text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    .hero-metrics { display: flex; gap: 0; margin-top: 52px; }
+    .hero-metric {
+      flex: 1; padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-metric:not(:last-child) { border-right: 1px solid rgba(255,255,255,.08); padding-right: 28px; margin-right: 28px; }
+    .hero-metric strong {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 34px; font-weight: 700; color: var(--gold-light); line-height: 1;
+    }
+    .hero-metric span { font-size: 12px; color: rgba(255,255,255,.45); letter-spacing: .5px; margin-top: 4px; display: block; }
+
+    /* Hero right panel */
+    .hero-panel {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(184,146,42,.18);
+      border-radius: 20px; padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .hero-panel-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .sector-list { display: flex; flex-direction: column; gap: 2px; }
+    .sector-item {
+      display: flex; align-items: center; gap: 13px;
+      padding: 11px 14px; border-radius: 9px;
+      transition: background .2s;
+      cursor: default;
+    }
+    .sector-item:hover { background: rgba(184,146,42,.1); }
+    .sector-item-ico {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(184,146,42,.12);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .sector-item-info strong { display: block; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.9); line-height: 1; }
+    .sector-item-info span   { font-size: 11px; color: rgba(255,255,255,.38); margin-top: 2px; display: block; }
+    .sector-arrow { margin-left: auto; color: rgba(184,146,42,.5); font-size: 14px; }
+
+    /* ══════════════════════════════════════
+       TRUSTED LOGOS
+    ══════════════════════════════════════ */
+    #trusted { padding: 48px 0; background: var(--off); border-top: 1px solid var(--border); }
+    .trusted-label {
+      text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 28px;
+    }
+    .logo-track {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 12px;
+    }
+    .logo-pill {
+      background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0 20px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12px; color: rgba(7,25,46,.25);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      filter: grayscale(1); opacity: .6;
+      transition: opacity .2s, filter .2s, box-shadow .2s;
+    }
+    .logo-pill:hover { opacity: 1; filter: none; box-shadow: var(--sh-sm); }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+
+    .about-visual { position: relative; }
+    .about-img-main {
+      border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; position: relative;
+    }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,25,46,.8) 0%, transparent 55%);
+      padding: 28px; display: flex; align-items: flex-end;
+    }
+
+    .about-badge-float {
+      position: absolute; right: -24px; top: 36px;
+      background: #fff; border-radius: 14px; padding: 16px 20px;
+      box-shadow: var(--sh-lg); min-width: 170px;
+    }
+    .about-badge-float .label { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .about-badge-float .val   { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .about-badge-float .sub   { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .about-badge-float2 {
+      position: absolute; left: -20px; bottom: 36px;
+      background: var(--navy-2); border-radius: 14px; padding: 16px 20px;
+      box-shadow: var(--sh-lg); min-width: 160px; border: 1px solid rgba(184,146,42,.2);
+    }
+    .about-badge-float2 .label { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+    .about-badge-float2 .val   { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: #fff; line-height: 1; }
+    .about-badge-float2 .sub   { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 3px; }
+
+    .about-content .lead { margin-bottom: 10px; }
+
+    .vm-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .vm-card {
+      background: var(--off); border-radius: 12px; padding: 18px 20px;
+      border-left: 3px solid var(--gold); display: flex; gap: 14px; align-items: flex-start;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .vm-card:hover { box-shadow: var(--sh); transform: translateX(4px); }
+    .vm-card-ico { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .vm-card h4  { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .vm-card p   { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    /* ══════════════════════════════════════
+       SECTORS / BIDANG USAHA
+    ══════════════════════════════════════ */
+    #sectors { background: var(--off); }
+    .sectors-head { text-align: center; max-width: 600px; margin: 0 auto 56px; }
+    .sectors-head .gold-line { margin: 18px auto 24px; }
+
+    .sectors-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .sector-card {
+      background: var(--white); border-radius: var(--r); padding: 28px 24px;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      cursor: default; transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s, border-color .3s;
+    }
+    .sector-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .sector-card::after {
+      content: '';
+      position: absolute; bottom: 0; right: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,42,.06) 0%, transparent 70%);
+      transition: opacity .3s;
+    }
+    .sector-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); border-color: rgba(184,146,42,.25); }
+    .sector-card:hover::before { transform: scaleX(1); }
+
+    .sector-icon {
+      width: 54px; height: 54px; border-radius: 14px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(184,146,42,.12), rgba(184,146,42,.06));
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      transition: background .3s, transform .3s;
+    }
+    .sector-card:hover .sector-icon { background: linear-gradient(135deg, rgba(184,146,42,.2), rgba(184,146,42,.1)); transform: scale(1.1); }
+
+    .sector-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .sector-card p  { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    .sector-num {
+      position: absolute; top: 20px; right: 20px;
+      font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700;
+      color: rgba(7,25,46,.05); line-height: 1;
+    }
+
+    /* ══════════════════════════════════════
+       KEUNGGULAN
+    ══════════════════════════════════════ */
+    #keunggulan {
+      background: var(--navy); position: relative; overflow: hidden;
+    }
+    .keung-bg-img {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=1400&q=70&fit=crop') center/cover no-repeat;
+      opacity: .07;
+    }
+    .keung-bg-grad {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(ellipse 70% 60% at 100% 0%, rgba(22,53,96,.6) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(184,146,42,.07) 0%, transparent 55%);
+    }
+    .keung-inner { position: relative; z-index: 2; }
+    .keung-head { max-width: 600px; margin-bottom: 56px; }
+
+    .keung-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,.05); border-radius: var(--r); overflow: hidden; border: 1px solid rgba(184,146,42,.15); }
+    .keung-item {
+      padding: 36px 30px; background: transparent;
+      transition: background .3s; cursor: default; position: relative;
+    }
+    .keung-item:hover { background: rgba(184,146,42,.07); }
+    .keung-item::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: rgba(255,255,255,.05); }
+    .keung-item:nth-child(3)::after, .keung-item:nth-child(6)::after { display: none; }
+
+    .keung-num { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; color: rgba(184,146,42,.5); letter-spacing: 1px; margin-bottom: 18px; }
+    .keung-ico { font-size: 28px; margin-bottom: 14px; display: block; }
+    .keung-item h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .keung-item p  { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.5); }
+
+    /* ══════════════════════════════════════
+       WHY CHOOSE US
+    ══════════════════════════════════════ */
+    #why { background: var(--white); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+    .why-visual { position: relative; }
+    .why-main-img { border-radius: 20px; overflow: hidden; aspect-ratio: 3/4; }
+    .why-main-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .why-stat-cards {
+      position: absolute; right: -28px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .why-stat-card {
+      background: var(--white); border-radius: 12px; padding: 16px 20px;
+      box-shadow: var(--sh-lg); min-width: 148px;
+      border: 1px solid var(--border);
+    }
+    .why-stat-card .big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1;
+    }
+    .why-stat-card .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .why-points { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .why-point {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 18px 20px; background: var(--off); border-radius: 12px;
+      border: 1px solid var(--border); transition: box-shadow .25s, border-color .25s;
+    }
+    .why-point:hover { box-shadow: var(--sh); border-color: var(--gold-border); }
+    .why-point-ico {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .why-point-text h4  { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .why-point-text p   { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    /* ══════════════════════════════════════
+       PORTFOLIO / KLIEN
+    ══════════════════════════════════════ */
+    #portfolio { background: var(--off); }
+    .portfolio-head { text-align: center; margin-bottom: 52px; }
+    .portfolio-head .gold-line { margin: 18px auto 24px; }
+
+    .portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .port-card {
+      background: var(--white); border-radius: var(--r-sm); overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 4/3; position: relative;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .port-card:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); }
+    .port-card img  { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .port-card:hover img { transform: scale(1.06); }
+    .port-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,25,46,.82) 0%, transparent 55%);
+      padding: 16px; display: flex; align-items: flex-end;
+      opacity: 0; transition: opacity .3s;
+    }
+    .port-card:hover .port-overlay { opacity: 1; }
+    .port-tag { font-size: 11px; font-weight: 600; color: var(--gold-light); letter-spacing: .5px; }
+
+    /* ══════════════════════════════════════
+       TESTIMONI
+    ══════════════════════════════════════ */
+    #testimoni { background: var(--white); }
+    .testi-head { text-align: center; margin-bottom: 52px; }
+    .testi-head .gold-line { margin: 18px auto 24px; }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .testi-card {
+      background: var(--off); border-radius: var(--r); padding: 32px;
+      border: 1px solid var(--border); position: relative;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .testi-card:hover { box-shadow: var(--sh-lg); transform: translateY(-4px); }
+    .testi-card.featured { background: var(--navy); border-color: rgba(184,146,42,.25); }
+
+    .testi-stars { display: flex; gap: 4px; margin-bottom: 18px; }
+    .testi-stars span { color: var(--gold-mid); font-size: 14px; }
+    .testi-card.featured .testi-stars span { color: var(--gold-light); }
+
+    .testi-text { font-size: 15px; line-height: 1.8; color: var(--text); margin-bottom: 24px; font-style: italic; }
+    .testi-card.featured .testi-text { color: rgba(255,255,255,.78); }
+
+    .testi-quote {
+      font-size: 52px; line-height: 1; font-family: 'Cormorant Garamond', serif;
+      font-weight: 700; color: var(--gold); opacity: .3; position: absolute;
+      top: 22px; right: 28px;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 13px; padding-top: 20px; border-top: 1px solid rgba(7,25,46,.07); }
+    .testi-card.featured .testi-author { border-color: rgba(255,255,255,.08); }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--gold-light);
+    }
+    .testi-card.featured .testi-avatar { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); }
+    .testi-author strong { display: block; font-size: 14px; font-weight: 700; color: var(--navy); }
+    .testi-card.featured .testi-author strong { color: #fff; }
+    .testi-author span   { font-size: 12px; color: var(--muted); }
+    .testi-card.featured .testi-author span { color: rgba(255,255,255,.45); }
+
+    /* ══════════════════════════════════════
+       PHOTO STRIP
+    ══════════════════════════════════════ */
+    .photo-strip { display: grid; grid-template-columns: repeat(4,1fr); height: 220px; }
+    .strip-item { position: relative; overflow: hidden; }
+    .strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+    .strip-item:hover img { transform: scale(1.08); }
+    .strip-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,25,46,.65) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 14px 16px;
+    }
+    .strip-item-label { font-size: 12px; font-weight: 600; color: #fff; letter-spacing: .3px; }
+
+    /* ══════════════════════════════════════
+       CTA
+    ══════════════════════════════════════ */
+    #cta {
+      position: relative; overflow: hidden;
+      padding: 110px 0; text-align: center;
+      background: var(--navy);
+    }
+    .cta-bg-img {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=1400&q=70&fit=crop') center/cover no-repeat;
+      opacity: .12;
+    }
+    .cta-bg-grad {
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(7,25,46,.88);
+    }
+    /* Gold accent lines */
+    .cta-line-left  { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(184,146,42,.5)); z-index: 2; }
+    .cta-line-right { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 140px; height: 1px; background: linear-gradient(270deg, transparent, rgba(184,146,42,.5)); z-index: 2; }
+
+    .cta-inner { position: relative; z-index: 3; }
+    .cta-eyebrow { margin-bottom: 18px; justify-content: center; display: flex; }
+    .cta-eyebrow .eyebrow { justify-content: center; }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 54px); font-weight: 700; color: #fff;
+      line-height: 1.15; margin-bottom: 18px; letter-spacing: -.5px;
+    }
+    .cta-title em { font-style: italic; color: var(--gold-light); }
+    .cta-sub { font-size: 17px; color: rgba(255,255,255,.58); max-width: 500px; margin: 0 auto 40px; line-height: 1.75; }
+
+    .cta-btn-wrap { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .btn-wa-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #25D366; color: #fff;
+      font-size: 16px; font-weight: 700; padding: 17px 34px;
+      border-radius: 10px; text-decoration: none;
+      box-shadow: 0 6px 28px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-wa-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(37,211,102,.5); }
+    .btn-wa-cta svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    .cta-trust {
+      margin-top: 26px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      font-size: 13px; color: rgba(255,255,255,.38);
+    }
+    .cta-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .cta-trust span::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: 12px; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: #04101e;
+      padding: 68px 0 0;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr; gap: 52px;
+      padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .ft-brand-desc { font-size: 13px; line-height: 1.85; color: rgba(255,255,255,.35); margin: 16px 0 22px; max-width: 280px; }
+    .ft-socials { display: flex; gap: 8px; }
+    .ft-social {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.05);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; text-decoration: none; color: rgba(255,255,255,.4);
+      transition: background .2s, color .2s;
+    }
+    .ft-social:hover { background: rgba(184,146,42,.18); color: var(--gold-light); }
+
+    .ft-col-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,.45); margin-bottom: 18px;
+    }
+    .ft-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ft-links li a, .ft-links li span { font-size: 13px; color: rgba(255,255,255,.35); line-height: 1.6; }
+    .ft-links li a { transition: color .2s; text-decoration: none; }
+    .ft-links li a:hover { color: var(--gold-light); }
+
+    .ft-contact-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .ft-contact-ico { font-size: 14px; margin-top: 1px; flex-shrink: 0; opacity: .6; }
+    .ft-contact-row span { font-size: 13px; color: rgba(255,255,255,.35); line-height: 1.6; }
+    .ft-contact-row a { font-size: 13px; color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+    .ft-contact-row a:hover { color: var(--gold-light); }
+
+    .ft-hours-box {
+      background: rgba(184,146,42,.08); border: 1px solid rgba(184,146,42,.15);
+      border-radius: 10px; padding: 14px 16px; margin-top: 14px;
+    }
+    .ft-hours-box strong { display: block; font-size: 11px; font-weight: 700; color: var(--gold-light); letter-spacing: .5px; margin-bottom: 7px; }
+    .ft-hours-box span   { display: block; font-size: 12px; color: rgba(255,255,255,.38); line-height: 1.8; }
+
+    .footer-bottom {
+      padding: 22px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.2); }
+
+    /* ══════════════════════════════════════
+       FLOATING WA
+    ══════════════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      text-decoration: none;
+      animation: wapulse 2.8s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+    @keyframes wapulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+      50%      { box-shadow: 0 6px 36px rgba(37,211,102,.75), 0 0 0 10px rgba(37,211,102,.1); }
+    }
+
+    /* Tooltip */
+    .wa-float::before {
+      content: 'Chat Sekarang';
+      position: absolute; right: 68px;
+      background: var(--navy); color: #fff;
+      font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 6px;
+      white-space: nowrap; opacity: 0; pointer-events: none;
+      transform: translateX(8px); transition: opacity .2s, transform .2s;
+    }
+    .wa-float:hover::before { opacity: 1; transform: translateX(0); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-inner     { grid-template-columns: 1fr; }
+      .hero-panel     { display: none; }
+      .about-grid, .why-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-badge-float, .about-badge-float2 { display: none; }
+      .about-visual   { max-width: 520px; }
+      .why-stat-cards { display: none; }
+      .sectors-grid   { grid-template-columns: repeat(2, 1fr); }
+      .keung-grid     { grid-template-columns: repeat(2, 1fr); }
+      .keung-item::after { display: none; }
+      .keung-item:nth-child(even) { border-left: 1px solid rgba(255,255,255,.05); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid     { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+      .footer-top     { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .photo-strip    { grid-template-columns: repeat(2, 1fr); height: auto; }
+      .strip-item     { height: 180px; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .sec { padding: 68px 0; }
+      .sectors-grid { grid-template-columns: 1fr 1fr; }
+      .hero-metrics { flex-direction: column; gap: 0; }
+      .hero-metric { padding: 14px 0; border-right: none !important; margin-right: 0 !important; }
+    }
+    @media (max-width: 540px) {
+      .sectors-grid { grid-template-columns: 1fr; }
+      .keung-grid   { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .photo-strip  { grid-template-columns: 1fr; }
+      .footer-top   { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-emblem">P</div>
+      <div class="nav-logo-text">
+        <strong>PTP General Trade</strong>
+        <span>Multi Sector Company</span>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#sectors">Bidang Usaha</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li>
+        <a href="https://wa.me/6281290107346?text=Halo%20PTP%20General%20Trade%2C%20saya%20ingin%20berdiskusi" class="nav-cta" target="_blank" rel="noopener">
+          Hubungi Kami
+        </a>
+      </li>
+    </ul>
+    <div class="hamburger" id="ham" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<ul class="mobile-menu" id="mobileMenu">
+  <li><a href="#about" onclick="closeMobile()">Tentang</a></li>
+  <li><a href="#sectors" onclick="closeMobile()">Bidang Usaha</a></li>
+  <li><a href="#keunggulan" onclick="closeMobile()">Keunggulan</a></li>
+  <li><a href="#portfolio" onclick="closeMobile()">Portfolio</a></li>
+  <li><a href="#testimoni" onclick="closeMobile()">Testimoni</a></li>
+  <li><a href="https://wa.me/6281290107346" onclick="closeMobile()" target="_blank">Hubungi Kami</a></li>
+</ul>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-deco"></div>
+
+  <div class="hero-inner">
+    <!-- Left content -->
+    <div>
+      <div class="hero-badge-wrap reveal">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Trusted Multi Sector Company
+        </div>
+      </div>
+
+      <h1 class="hero-title reveal d1">
+        <span class="block">Satu Perusahaan,</span>
+        <em>Delapan Sektor</em><span class="block">Solusi Bisnis Anda.</span>
+      </h1>
+
+      <p class="hero-sub reveal d2">
+        PTP General Trade hadir sebagai mitra bisnis terpercaya yang mengelola berbagai sektor strategis — dari industri, pertanian, konstruksi, hingga ekspor impor dan real estate — dengan standar korporasi internasional.
+      </p>
+
+      <div class="hero-btns reveal d3">
+        <a href="https://wa.me/6281290107346?text=Halo%20PTP%20General%20Trade%2C%20saya%20ingin%20berdiskusi%20peluang%20kerja%20sama" class="btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.128.558 4.13 1.535 5.867L0 24l6.317-1.519A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-5.006-1.372l-.36-.214-3.75.902.939-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182 17.43 2.182 21.818 6.57 21.818 12S17.43 21.818 12 21.818z"/></svg>
+          Mulai Diskusi Bisnis
+        </a>
+        <a href="#sectors" class="btn-secondary">Lihat Bidang Usaha →</a>
+      </div>
+
+      <div class="hero-metrics reveal d4">
+        <div class="hero-metric">
+          <strong>8</strong>
+          <span>Sektor Bisnis</span>
+        </div>
+        <div class="hero-metric">
+          <strong>200+</strong>
+          <span>Klien Aktif</span>
+        </div>
+        <div class="hero-metric">
+          <strong>10+</strong>
+          <span>Tahun Pengalaman</span>
+        </div>
+        <div class="hero-metric">
+          <strong>99%</strong>
+          <span>Kepuasan Klien</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="hero-panel reveal d2">
+      <div class="hero-panel-title">8 Sektor Bisnis Strategis</div>
+      <div class="sector-list">
+        <div class="sector-item"><div class="sector-item-ico">🏭</div><div class="sector-item-info"><strong>Perindustrian</strong><span>Industri manufaktur &amp; supply</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🌾</div><div class="sector-item-info"><strong>Pertanian</strong><span>Agribisnis &amp; komoditas</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🐄</div><div class="sector-item-info"><strong>Peternakan</strong><span>Livestock &amp; produk ternak</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🏗️</div><div class="sector-item-info"><strong>Kontraktor &amp; Konstruksi</strong><span>Proyek sipil &amp; infrastruktur</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">⚙️</div><div class="sector-item-info"><strong>Penjualan Mesin</strong><span>Mesin industri &amp; alat berat</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🌐</div><div class="sector-item-info"><strong>Ekspor &amp; Impor</strong><span>Perdagangan internasional</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🏢</div><div class="sector-item-info"><strong>Real Estate</strong><span>Properti &amp; pengembangan lahan</span></div><span class="sector-arrow">›</span></div>
+        <div class="sector-item"><div class="sector-item-ico">🤝</div><div class="sector-item-info"><strong>Jasa</strong><span>Layanan &amp; konsultasi bisnis</span></div><span class="sector-arrow">›</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TRUSTED LOGOS ══════════════ -->
+<section id="trusted">
+  <div class="inner">
+    <p class="trusted-label reveal">Dipercaya oleh berbagai perusahaan &amp; institusi bisnis</p>
+    <div class="logo-track">
+      <div class="logo-pill reveal d1">PT ABCD Group</div>
+      <div class="logo-pill reveal d2">CV Maju Jaya</div>
+      <div class="logo-pill reveal d3">PT Karya Prima</div>
+      <div class="logo-pill reveal d4">UD Sentosa</div>
+      <div class="logo-pill reveal d5">PT Berkah Corp</div>
+      <div class="logo-pill reveal d6">CV Nusantara</div>
+      <div class="logo-pill reveal d7">PT Indo Raya</div>
+      <div class="logo-pill reveal d8">UD Sukses</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="sec">
+  <div class="inner">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=800&q=80&fit=crop" alt="PTP General Trade operations" loading="lazy"/>
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="about-badge-float">
+          <div class="label">Berdiri Sejak</div>
+          <div class="val">2014</div>
+          <div class="sub">Pengalaman &gt;10 Tahun</div>
+        </div>
+        <div class="about-badge-float2">
+          <div class="label">Total Klien</div>
+          <div class="val">200+</div>
+          <div class="sub">Bisnis Aktif</div>
+        </div>
+      </div>
+
+      <div class="about-content reveal d2">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2 class="display">Perusahaan Multi Sektor dengan <em>Komitmen Tanpa Kompromi</em></h2>
+        <span class="gold-line"></span>
+        <p class="lead">PTP General Trade adalah perusahaan holding multi sektor yang berkomitmen menghadirkan solusi bisnis menyeluruh bagi klien korporat, UMKM, dan mitra strategis di seluruh Indonesia.</p>
+        <p class="lead" style="margin-top: 12px;">Didirikan dengan fondasi kepercayaan, transparansi, dan profesionalisme, kami telah melayani lebih dari 200 klien aktif di berbagai lini industri — dengan portofolio yang terus berkembang setiap tahunnya.</p>
+
+        <div class="vm-cards">
+          <div class="vm-card reveal d1">
+            <div class="vm-card-ico">🎯</div>
+            <div>
+              <h4>Visi Kami</h4>
+              <p>Menjadi perusahaan multi sektor terdepan di Indonesia yang diakui atas integritas, inovasi, dan kontribusi nyata terhadap pertumbuhan ekonomi nasional.</p>
+            </div>
+          </div>
+          <div class="vm-card reveal d2">
+            <div class="vm-card-ico">🌟</div>
+            <div>
+              <h4>Misi Kami</h4>
+              <p>Menghadirkan solusi bisnis komprehensif lintas sektor dengan standar kualitas tertinggi, membangun kemitraan jangka panjang berbasis kepercayaan dan hasil nyata.</p>
+            </div>
+          </div>
+          <div class="vm-card reveal d3">
+            <div class="vm-card-ico">🤝</div>
+            <div>
+              <h4>Komitmen Kami</h4>
+              <p>Setiap keputusan bisnis kami berlandaskan pada prinsip transparansi, akuntabilitas, dan orientasi solusi yang berpihak pada kepentingan klien dan mitra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SECTORS ══════════════ -->
+<section id="sectors" class="sec">
+  <div class="inner">
+    <div class="sectors-head">
+      <div class="eyebrow reveal" style="justify-content:center;">Bidang Usaha</div>
+      <h2 class="display reveal d1">8 Sektor Strategis <em>Dalam Satu Ekosistem</em></h2>
+      <span class="gold-line" style="margin:18px auto 24px;"></span>
+      <p class="lead reveal d2">Kami hadir di delapan lini bisnis yang saling bersinergi — memberikan keunggulan kompetitif dan kemudahan akses solusi bagi setiap mitra kami.</p>
+    </div>
+
+    <div class="sectors-grid">
+      <div class="sector-card reveal">
+        <div class="sector-num">01</div>
+        <div class="sector-icon">🏭</div>
+        <h3>Perindustrian</h3>
+        <p>Penyediaan kebutuhan industri manufaktur, bahan baku, suku cadang, dan solusi supply chain yang efisien untuk menjaga kelancaran operasional pabrik Anda.</p>
+      </div>
+      <div class="sector-card reveal d1">
+        <div class="sector-num">02</div>
+        <div class="sector-icon">🌾</div>
+        <h3>Pertanian</h3>
+        <p>Agribisnis komprehensif mencakup komoditas pertanian, pupuk, pestisida, alat pertanian, dan distribusi hasil panen ke pasar lokal maupun ekspor.</p>
+      </div>
+      <div class="sector-card reveal d2">
+        <div class="sector-num">03</div>
+        <div class="sector-icon">🐄</div>
+        <h3>Peternakan</h3>
+        <p>Solusi lengkap bisnis peternakan — dari bibit ternak, pakan, obat hewan, hingga pengelolaan dan distribusi hasil ternak untuk kebutuhan industri pangan.</p>
+      </div>
+      <div class="sector-card reveal d3">
+        <div class="sector-num">04</div>
+        <div class="sector-icon">🏗️</div>
+        <h3>Kontraktor &amp; Konstruksi</h3>
+        <p>Layanan kontraktor profesional untuk proyek gedung, infrastruktur, dan sipil. Berpengalaman menangani proyek skala kecil hingga proyek infrastruktur besar.</p>
+      </div>
+      <div class="sector-card reveal d4">
+        <div class="sector-num">05</div>
+        <div class="sector-icon">🤝</div>
+        <h3>Jasa</h3>
+        <p>Layanan bisnis komprehensif meliputi konsultasi, manajemen proyek, outsourcing, dan berbagai solusi jasa yang mendukung efisiensi operasional perusahaan.</p>
+      </div>
+      <div class="sector-card reveal d5">
+        <div class="sector-num">06</div>
+        <div class="sector-icon">⚙️</div>
+        <h3>Penjualan Mesin</h3>
+        <p>Distributor resmi berbagai jenis mesin industri, alat berat, dan peralatan manufaktur. Kami menyediakan garansi, purna jual, dan dukungan teknis terpercaya.</p>
+      </div>
+      <div class="sector-card reveal d6">
+        <div class="sector-num">07</div>
+        <div class="sector-icon">🌐</div>
+        <h3>Ekspor &amp; Impor</h3>
+        <p>Fasilitasi perdagangan internasional end-to-end — mulai dari sourcing produk, perizinan ekspor-impor, logistik lintas negara, hingga customs clearance.</p>
+      </div>
+      <div class="sector-card reveal d7">
+        <div class="sector-num">08</div>
+        <div class="sector-icon">🏢</div>
+        <h3>Real Estate</h3>
+        <p>Pengembangan properti komersial dan residensial, jual beli lahan strategis, serta konsultasi investasi properti dengan pendampingan dari tim berpengalaman.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ KEUNGGULAN ══════════════ -->
+<section id="keunggulan" class="sec">
+  <div class="keung-bg-img"></div>
+  <div class="keung-bg-grad"></div>
+  <div class="inner keung-inner">
+    <div class="keung-head">
+      <div class="eyebrow reveal" style="color: var(--gold-light);">Keunggulan</div>
+      <h2 class="display white reveal d1">Mengapa Kami <em>Berbeda</em></h2>
+      <span class="gold-line" style="margin-top:18px;"></span>
+      <p class="lead white reveal d2">Standar tinggi bukan sekadar slogan. Ini adalah cara kerja kami setiap hari dalam melayani setiap mitra bisnis.</p>
+    </div>
+
+    <div class="keung-grid reveal d1">
+      <div class="keung-item">
+        <div class="keung-num">— 01</div>
+        <span class="keung-ico">🏆</span>
+        <h3>Rekam Jejak Terbukti</h3>
+        <p>Lebih dari 10 tahun pengalaman dan 200+ klien aktif menjadi bukti nyata kepercayaan pasar terhadap layanan kami.</p>
+      </div>
+      <div class="keung-item">
+        <div class="keung-num">— 02</div>
+        <span class="keung-ico">⚡</span>
+        <h3>Respons Profesional</h3>
+        <p>Tim kami terlatih untuk merespons setiap kebutuhan klien dengan cepat, tepat, dan solutif — setiap hari kerja.</p>
+      </div>
+      <div class="keung-item">
+        <div class="keung-num">— 03</div>
+        <span class="keung-ico">🔗</span>
+        <h3>Jaringan Luas &amp; Strategis</h3>
+        <p>Koneksi bisnis yang solid di berbagai sektor memberi kami kemampuan unik untuk menghadirkan solusi lintas industri.</p>
+      </div>
+      <div class="keung-item">
+        <div class="keung-num">— 04</div>
+        <span class="keung-ico">🔍</span>
+        <h3>Transparansi &amp; Integritas</h3>
+        <p>Setiap proses bisnis kami berjalan secara terbuka, terdokumentasi, dan dapat diaudit — menjaga kepercayaan jangka panjang.</p>
+      </div>
+      <div class="keung-item">
+        <div class="keung-num">— 05</div>
+        <span class="keung-ico">💎</span>
+        <h3>Kualitas Premium</h3>
+        <p>Produk dan layanan melewati seleksi ketat sebelum sampai ke tangan klien. Kualitas bukan pilihan, ini standar minimal kami.</p>
+      </div>
+      <div class="keung-item">
+        <div class="keung-num">— 06</div>
+        <span class="keung-ico">🌍</span>
+        <h3>Jangkauan Nasional</h3>
+        <p>Beroperasi di seluruh wilayah Indonesia dengan jaringan distribusi dan mitra logistik yang andal untuk layanan tanpa batas wilayah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY CHOOSE US ══════════════ -->
+<section id="why" class="sec">
+  <div class="inner">
+    <div class="why-grid">
+
+      <div class="why-visual reveal">
+        <div class="why-main-img">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=700&q=80&fit=crop" alt="PTP team professional" loading="lazy"/>
+        </div>
+        <div class="why-stat-cards">
+          <div class="why-stat-card">
+            <div class="big">98%</div>
+            <div class="lbl">Kepuasan Klien</div>
+          </div>
+          <div class="why-stat-card">
+            <div class="big">1K+</div>
+            <div class="lbl">Proyek Selesai</div>
+          </div>
+          <div class="why-stat-card">
+            <div class="big">8</div>
+            <div class="lbl">Sektor Bisnis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <div class="eyebrow">Kenapa Memilih Kami</div>
+        <h2 class="display">Bukan Sekadar Vendor — <em>Kami Mitra Strategis</em> Anda</h2>
+        <span class="gold-line"></span>
+        <p class="lead">Kami tidak hanya menyediakan produk atau jasa — kami terlibat aktif dalam memastikan bisnis Anda bertumbuh bersama kami.</p>
+
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-point-ico">🏅</div>
+            <div class="why-point-text">
+              <h4>Sudah Dipercaya Ratusan Bisnis</h4>
+              <p>Portofolio kami mencakup perusahaan dari berbagai skala — dari UMKM hingga korporasi besar — di seluruh Indonesia.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-ico">🔄</div>
+            <div class="why-point-text">
+              <h4>Proses Transparan &amp; Terstruktur</h4>
+              <p>Setiap tahap, dari penawaran hingga pengiriman, terdokumentasi dengan baik dan dapat dilacak secara real-time.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-ico">🎛️</div>
+            <div class="why-point-text">
+              <h4>Solusi Kustom Sesuai Kebutuhan</h4>
+              <p>Tidak ada solusi satu ukuran untuk semua. Kami merancang pendekatan yang disesuaikan dengan skala dan tujuan bisnis Anda.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-ico">📞</div>
+            <div class="why-point-text">
+              <h4>After-Sales Support Berkelas</h4>
+              <p>Hubungan kami tidak berakhir saat transaksi selesai. Tim kami siap mendampingi selama Anda membutuhkan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PORTFOLIO ══════════════ -->
+<section id="portfolio" class="sec">
+  <div class="inner">
+    <div class="portfolio-head">
+      <div class="eyebrow reveal" style="justify-content:center;">Portfolio &amp; Klien</div>
+      <h2 class="display reveal d1">Bukti Nyata <em>Kepercayaan Klien</em></h2>
+      <span class="gold-line" style="margin:18px auto 24px;"></span>
+      <p class="lead reveal d2">Setiap proyek yang kami kerjakan adalah cerminan komitmen kami terhadap kualitas dan kepercayaan mitra bisnis.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="port-card reveal">
+        <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=400&q=75&fit=crop" alt="Proyek Industri" loading="lazy"/>
+        <div class="port-overlay"><span class="port-tag">Proyek Industri</span></div>
+      </div>
+      <div class="port-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=400&q=75&fit=crop" alt="Konstruksi" loading="lazy"/>
+        <div class="port-overlay"><span class="port-tag">Konstruksi</span></div>
+      </div>
+      <div class="port-card reveal d2">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&q=75&fit=crop" alt="Pertanian" loading="lazy"/>
+        <div class="port-overlay"><span class="port-tag">Agribisnis</span></div>
+      </div>
+      <div class="port-card reveal d3">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=75&fit=crop" alt="Real Estate" loading="lazy"/>
+        <div class="port-overlay"><span class="port-tag">Real Estate</span></div>
+      </div>
+      <div class="port-card reveal d4">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&q=75&fit=crop" alt="Industri" loading="lazy"/>
+    <div class="port-overlay><span class="port-tag">Perindustrian</span></div>
+    </div>
+    <div class="port-card reveal d5">
+    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=500&q=75&fit=crop" alt="Pertanian" loading="lazy"/>
+    <div class="port-overlay"><span class="port-tag">Pertanian</span></div>
+    </div>
+    <div class="port-card reveal d6">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=75&fit=crop" alt="Konstruksi" loading="lazy"/>
+    <div class="port-overlay"><span class="port-tag">Konstruksi</span></div>
+  </div>
+  <div class="port-card reveal d7">
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&q=75&fit=crop" alt="Bisnis" loading="lazy"/>
+    <div class="port-overlay"><span class="port-tag">Layanan Bisnis</span></div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONI ══════════════ -->
+<section id="testimoni" class="sec" style="background: var(--off);">
+  <div class="inner">
+    <div class="testi-head">
+      <div class="eyebrow reveal" style="justify-content:center;">Testimoni</div>
+      <h2 class="display reveal d1">Dipercaya, <em>Terbukti.</em></h2>
+      <span class="gold-line" style="margin:18px auto 24px;"></span>
+      <p class="lead reveal d2">Apa yang dikatakan mitra bisnis kami tentang pengalaman bekerja bersama PTP General Trade.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars"><span>★★★★★</span></div>
+        <p class="testi-text">Bekerja sama dengan PTP General Trade selama 3 tahun di bidang pengadaan material industri. Responsivitas dan kualitas produk mereka konsisten — tidak pernah ada kendala berarti. Ini partner bisnis yang benar-benar bisa diandalkan.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">B</div>
+          <div>
+            <strong>Budi Hartono</strong>
+            <span>Direktur Operasional, PT Karya Industri</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card featured reveal d1">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars"><span>★★★★★</span></div>
+        <p class="testi-text">Kami percayakan pengadaan alat berat dan mesin produksi kepada PTP. Mereka tidak hanya tahu produknya, tapi juga paham kebutuhan spesifik kami. Proses tender berjalan transparan dan hasilnya memuaskan. Akan terus lanjut kerja sama.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <strong>Siti Rahayu</strong>
+            <span>CEO, CV Nusantara Teknik</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal d2">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars"><span>★★★★★</span></div>
+        <p class="testi-text">Untuk proyek ekspor komoditas pertanian kami, PTP General Trade jadi fasilitator yang luar biasa. Mereka menguasai proses ekspor dari A sampai Z — dokumentasi, logistik, customs. Hasilnya pengiriman tepat waktu dan tanpa masalah.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <strong>Rizal Firmansyah</strong>
+            <span>Manajer Ekspor, UD Agro Sentosa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section id="cta">
+  <div class="cta-bg-img"></div>
+  <div class="cta-bg-grad"></div>
+  <div class="cta-line-left"></div>
+  <div class="cta-line-right"></div>
+
+  <div class="inner cta-inner">
+    <div class="cta-eyebrow reveal">
+      <span class="eyebrow" style="color:var(--gold-light);">Mulai Kerja Sama</span>
+    </div>
+    <h2 class="cta-title reveal d1">
+      Wujudkan Peluang Bisnis Anda<br><em>Bersama Mitra yang Tepat</em>
+    </h2>
+    <p class="cta-sub reveal d2">
+      Kami siap mendiskusikan bagaimana PTP General Trade dapat mendukung pertumbuhan bisnis Anda. Konsultasi pertama gratis, tanpa komitmen.
+    </p>
+    <div class="cta-btn-wrap reveal d3">
+      <a href="https://wa.me/6281290107346?text=Halo%20PTP%20General%20Trade%2C%20saya%20tertarik%20untuk%20berdiskusi%20peluang%20kerja%20sama%20bisnis" class="btn-wa-cta" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.128.558 4.13 1.535 5.867L0 24l6.317-1.519A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-5.006-1.372l-.36-.214-3.75.902.939-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182 17.43 2.182 21.818 6.57 21.818 12S17.43 21.818 12 21.818z"/></svg>
+        Chat WhatsApp Sekarang
+      </a>
+    </div>
+    <div class="cta-trust reveal d4">
+      <span>Konsultasi Gratis</span>
+      <span>Respon dalam 1 Jam</span>
+      <span>Tanpa Komitmen Awal</span>
+      <span>Tim Profesional</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="inner">
+    <div class="footer-top">
+      <div>
+        <div class="nav-logo" style="display:inline-flex;">
+          <div class="nav-logo-emblem">P</div>
+          <div class="nav-logo-text">
+            <strong>PTP General Trade</strong>
+            <span>Multi Sector Company</span>
+          </div>
+        </div>
+        <p class="ft-brand-desc">Perusahaan multi sektor terpercaya yang berkomitmen menghadirkan solusi bisnis menyeluruh di 8 sektor strategis dengan standar profesional tertinggi.</p>
+        <div class="ft-socials">
+          <a class="ft-social" href="#" title="WhatsApp">💬</a>
+          <a class="ft-social" href="#" title="Instagram">📸</a>
+          <a class="ft-social" href="#" title="LinkedIn">💼</a>
+          <a class="ft-social" href="#" title="Facebook">📘</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="ft-col-title">Navigasi</div>
+        <ul class="ft-links">
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#sectors">Bidang Usaha</a></li>
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#why">Kenapa Kami</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="ft-col-title">Bidang Usaha</div>
+        <ul class="ft-links">
+          <li><span>🏭 Perindustrian</span></li>
+          <li><span>🌾 Pertanian</span></li>
+          <li><span>🐄 Peternakan</span></li>
+          <li><span>🏗️ Konstruksi</span></li>
+          <li><span>⚙️ Penjualan Mesin</span></li>
+          <li><span>🌐 Ekspor &amp; Impor</span></li>
+          <li><span>🏢 Real Estate</span></li>
+          <li><span>🤝 Jasa</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="ft-col-title">Kontak</div>
+        <div class="ft-contact-row">
+          <span class="ft-contact-ico">📱</span>
+          <div>
+            <a href="https://wa.me/6281290107346">+62 812-9010-7346</a><br>
+            <a href="https://wa.me/6281290107346" style="color:var(--gold-light);font-size:12px;">Chat via WhatsApp →</a>
+          </div>
+        </div>
+        <div class="ft-contact-row">
+          <span class="ft-contact-ico">📧</span>
+          <span>info@ptpgeneraltrade.com</span>
+        </div>
+        <div class="ft-contact-row">
+          <span class="ft-contact-ico">📍</span>
+          <span>Jakarta Selatan, DKI Jakarta<br>Indonesia</span>
+        </div>
+        <div class="ft-hours-box">
+          <strong>⏰ Jam Operasional</strong>
+          <span>Senin – Jumat: 08.00 – 17.00 WIB</span>
+          <span>Sabtu: 08.00 – 13.00 WIB</span>
+          <span style="color:rgba(255,255,255,.25);">Minggu & Hari Libur: Tutup</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 PTP General Trade. Seluruh hak cipta dilindungi.</p>
+      <p>Profesional · Terpercaya · Multi Sektor</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ FLOATING WA ══════════════ -->
+<a href="https://wa.me/6281290107346?text=Halo%20PTP%20General%20Trade%2C%20saya%20ingin%20berdiskusi" class="wa-float" target="_blank" rel="noopener" title="Chat WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.128.558 4.13 1.535 5.867L0 24l6.317-1.519A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-5.006-1.372l-.36-.214-3.75.902.939-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182 17.43 2.182 21.818 6.57 21.818 12S17.43 21.818 12 21.818z"/></svg>
+</a>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+  /* ── Navbar scroll effect ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+  nav.classList.add('scrolled'); // always dark
+
+  /* ── Mobile menu ── */
+  function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* ── Scroll reveal ── */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ── Active nav link on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-menu a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+    });
+  }, { passive: true });
+
+  /* ── Smooth close nav on link click ── */
+  document.querySelectorAll('.nav-menu a:not(.nav-cta)').forEach(a => {
+    a.addEventListener('click', () => closeMobile());
+  });
+</script>
+</body>
+</html>
